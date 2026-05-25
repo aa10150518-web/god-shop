@@ -12,6 +12,7 @@ const notifyButtons = document.querySelectorAll(".notify-button");
 const checkoutForm = document.querySelector(".checkout-form");
 const checkoutMessage = document.querySelector(".checkout-message");
 const newsletter = document.querySelector(".newsletter");
+const festivalTiles = document.querySelectorAll("[data-jump-filter]");
 
 let cart = [];
 let inventory = {};
@@ -150,9 +151,16 @@ filters.forEach((button) => {
 
     filters.forEach((item) => item.classList.toggle("is-active", item === button));
     products.forEach((product) => {
-      const shouldShow = category === "all" || product.dataset.category === category;
+      const shouldShow = category === "all" || product.dataset.series === category;
       product.classList.toggle("is-hidden", !shouldShow);
     });
+  });
+});
+
+festivalTiles.forEach((tile) => {
+  tile.addEventListener("click", () => {
+    const filter = document.querySelector(`.filter[data-filter="${tile.dataset.jumpFilter}"]`);
+    window.setTimeout(() => filter?.click(), 80);
   });
 });
 

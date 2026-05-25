@@ -442,6 +442,10 @@ h3 {
   grid-template-columns: repeat(4, minmax(0, 1fr));
 }
 
+.festival-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
 .category-tile,
 .product-card,
 .journal article {
@@ -505,6 +509,46 @@ h3 {
     linear-gradient(#23211f 0 0) 50% 22% / 46% 2px no-repeat,
     linear-gradient(#d7aa45, #d7aa45) 50% 50% / 62% 36% no-repeat,
     #f5e2ce;
+}
+
+.festival {
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font-size: 1.55rem;
+  font-weight: 900;
+}
+
+.tudigong {
+  background: linear-gradient(135deg, #7b9276, #d7aa45);
+}
+
+.mazu {
+  background: linear-gradient(135deg, #c97475, #d7aa45);
+}
+
+.jigong {
+  background: linear-gradient(135deg, #6e9fb2, #7b9276);
+}
+
+.xuantian {
+  background: linear-gradient(135deg, #23211f, #6e9fb2);
+}
+
+.huye {
+  background: linear-gradient(135deg, #23211f, #d7aa45);
+}
+
+.guangong {
+  background: linear-gradient(135deg, #b86f4b, #23211f);
+}
+
+.santaizi {
+  background: linear-gradient(135deg, #d98c8c, #6e9fb2);
+}
+
+.wealth {
+  background: linear-gradient(135deg, #d7aa45, #b86f4b);
 }
 
 .filter-group {

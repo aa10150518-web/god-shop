@@ -57,34 +57,38 @@
           <p class="eyebrow">Shop by craft mood</p>
           <h2 id="categories-title">依創作需要挑選</h2>
         </div>
-        <div class="category-grid">
-          <a class="category-tile" href="#paper-cards">
-            <span class="tile-visual paper-cards" aria-hidden="true"></span>
-            <span>
-              <strong>紙卡</strong>
-              <small>神明、節慶、生肖、祝福圖樣</small>
-            </span>
+        <div class="category-grid festival-grid">
+          <a class="category-tile" href="#products" data-jump-filter="tudigong">
+            <span class="tile-visual festival tudigong" aria-hidden="true">土</span>
+            <span><strong>土地公</strong><small>農曆 2/2、8/15、尾牙</small></span>
           </a>
-          <a class="category-tile" href="#stickers">
-            <span class="tile-visual stickers" aria-hidden="true"></span>
-            <span>
-              <strong>貼紙</strong>
-              <small>封口、標籤、透明與霧面貼</small>
-            </span>
+          <a class="category-tile" href="#products" data-jump-filter="mazu">
+            <span class="tile-visual festival mazu" aria-hidden="true">媽</span>
+            <span><strong>媽祖</strong><small>農曆 3/23 遶境平安</small></span>
           </a>
-          <a class="category-tile" href="#finished">
-            <span class="tile-visual finished" aria-hidden="true"></span>
-            <span>
-              <strong>成品</strong>
-              <small>卡片、禮物吊牌、拼貼小物</small>
-            </span>
+          <a class="category-tile" href="#products" data-jump-filter="jigong">
+            <span class="tile-visual festival jigong" aria-hidden="true">濟</span>
+            <span><strong>濟公</strong><small>消災、解厄、祈福</small></span>
           </a>
-          <a class="category-tile" href="#kits">
-            <span class="tile-visual kits" aria-hidden="true"></span>
-            <span>
-              <strong>材料包</strong>
-              <small>主題搭配好，新手也好開始</small>
-            </span>
+          <a class="category-tile" href="#products" data-jump-filter="xuantian">
+            <span class="tile-visual festival xuantian" aria-hidden="true">玄</span>
+            <span><strong>玄天上帝</strong><small>農曆 3/3 鎮宅平安</small></span>
+          </a>
+          <a class="category-tile" href="#products" data-jump-filter="huye">
+            <span class="tile-visual festival huye" aria-hidden="true">虎</span>
+            <span><strong>虎爺</strong><small>農曆 6/6 守護招財</small></span>
+          </a>
+          <a class="category-tile" href="#products" data-jump-filter="guangong">
+            <span class="tile-visual festival guangong" aria-hidden="true">關</span>
+            <span><strong>關公</strong><small>農曆 6/24 事業義氣</small></span>
+          </a>
+          <a class="category-tile" href="#products" data-jump-filter="santaizi">
+            <span class="tile-visual festival santaizi" aria-hidden="true">太</span>
+            <span><strong>三太子</strong><small>農曆 9/9 少年神將</small></span>
+          </a>
+          <a class="category-tile" href="#products" data-jump-filter="wealth">
+            <span class="tile-visual festival wealth" aria-hidden="true">財</span>
+            <span><strong>武財神</strong><small>迎財神、開運招財</small></span>
           </a>
         </div>
       </section>
@@ -97,15 +101,19 @@
           </div>
           <div class="filter-group" aria-label="商品分類篩選">
             <button class="filter is-active" type="button" data-filter="all">全部</button>
-            <button class="filter" type="button" data-filter="paper">紙卡</button>
-            <button class="filter" type="button" data-filter="sticker">貼紙</button>
-            <button class="filter" type="button" data-filter="finished">成品</button>
-            <button class="filter" type="button" data-filter="kit">材料包</button>
+            <button class="filter" type="button" data-filter="tudigong">土地公</button>
+            <button class="filter" type="button" data-filter="mazu">媽祖</button>
+            <button class="filter" type="button" data-filter="jigong">濟公</button>
+            <button class="filter" type="button" data-filter="xuantian">玄天上帝</button>
+            <button class="filter" type="button" data-filter="huye">虎爺</button>
+            <button class="filter" type="button" data-filter="guangong">關公</button>
+            <button class="filter" type="button" data-filter="santaizi">三太子</button>
+            <button class="filter" type="button" data-filter="wealth">武財神</button>
           </div>
         </div>
 
         <div class="product-grid">
-          <article class="product-card" data-category="paper" data-product-id="paper-golden-dragon" id="paper-cards">
+          <article class="product-card" data-category="paper" data-series="santaizi" data-product-id="paper-golden-dragon" id="paper-cards">
             <div class="product-photo">
               <img src="assets/paper-golden-dragon.jpg" alt="金龍太子紙卡" />
             </div>
@@ -119,7 +127,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card is-sold-out" data-category="paper" data-product-id="paper-guanyin">
+          <article class="product-card is-sold-out" data-category="paper" data-series="other" data-product-id="paper-guanyin">
             <div class="product-photo">
               <img src="assets/paper-guanyin.jpg" alt="觀音大士紙卡" />
             </div>
@@ -133,7 +141,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="paper" data-product-id="paper-fude">
+          <article class="product-card" data-category="paper" data-series="tudigong" data-product-id="paper-fude">
             <div class="product-photo">
               <img src="assets/paper-fude.jpg" alt="福德正神紙卡" />
             </div>
@@ -147,7 +155,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="paper" data-product-id="paper-qitian">
+          <article class="product-card" data-category="paper" data-series="other" data-product-id="paper-qitian">
             <div class="product-photo">
               <img src="assets/paper-qitian.jpg" alt="齊天大聖紙卡" />
             </div>
@@ -161,7 +169,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="paper" data-product-id="paper-black-tiger">
+          <article class="product-card" data-category="paper" data-series="huye" data-product-id="paper-black-tiger">
             <div class="product-photo">
               <img src="assets/paper-black-tiger.jpg" alt="黑虎將軍紙卡" />
             </div>
@@ -175,7 +183,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card is-sold-out" data-category="paper" data-product-id="paper-golden-tiger">
+          <article class="product-card is-sold-out" data-category="paper" data-series="huye" data-product-id="paper-golden-tiger">
             <div class="product-photo">
               <img src="assets/paper-golden-tiger.jpg" alt="金虎將軍紙卡" />
             </div>
@@ -189,7 +197,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="sticker" data-product-id="sticker-wildflower" id="stickers">
+          <article class="product-card" data-category="sticker" data-series="other" data-product-id="sticker-wildflower" id="stickers">
             <div class="product-art art-stickers" aria-hidden="true"></div>
             <div class="product-info">
               <p>貼紙</p>
@@ -201,7 +209,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="finished" data-product-id="gift-tags" id="finished">
+          <article class="product-card" data-category="finished" data-series="other" data-product-id="gift-tags" id="finished">
             <div class="product-art art-gift-tags" aria-hidden="true"></div>
             <div class="product-info">
               <p>成品</p>
@@ -213,7 +221,7 @@
               </div>
             </div>
           </article>
-          <article class="product-card" data-category="kit" data-product-id="summer-collage-kit">
+          <article class="product-card" data-category="kit" data-series="other" data-product-id="summer-collage-kit">
             <div class="product-art art-kit" aria-hidden="true"></div>
             <div class="product-info">
               <p>材料包</p>
