@@ -70,7 +70,10 @@ function writeJson(filePath, value) {
 }
 
 function sendJson(response, statusCode, body) {
-  response.writeHead(statusCode, { "Content-Type": "application/json; charset=utf-8" });
+  response.writeHead(statusCode, {
+    "Content-Type": "application/json; charset=utf-8",
+    "Cache-Control": "no-store",
+  });
   response.end(JSON.stringify(body));
 }
 
@@ -172,12 +175,14 @@ async function notifyWaitlist(productId) {
 }
 
 async function handleApi(request, response) {
-  if (request.method === "GET" && request.url === "/api/products") {
+  const pathname = new URL(request.url, `http://localhost:${port}`).pathname;
+
+  if (request.method === "GET" && pathname === "/api/products") {
     sendJson(response, 200, readJson(inventoryPath));
     return;
   }
 
-  if (request.method === "POST" && request.url === "/api/notify-request") {
+  if (request.method === "POST" && pathname === "/api/notify-request") {
     const body = await readBody(request);
     const inventory = readJson(inventoryPath);
     const product = inventory[body.productId];
@@ -200,7 +205,7 @@ async function handleApi(request, response) {
     return;
   }
 
-  if (request.method === "POST" && request.url === "/api/orders") {
+  if (request.method === "POST" && pathname === "/api/orders") {
     const body = await readBody(request);
     const customer = body.customer || {};
     const requestedItems = Array.isArray(body.items) ? body.items : [];
@@ -327,7 +332,7 @@ async function handleApi(request, response) {
     return;
   }
 
-  if (request.method === "GET" && request.url === "/api/admin/orders") {
+  if (request.method === "GET" && pathname === "/api/admin/orders") {
     const token = request.headers["x-admin-token"];
     const expectedToken = process.env.ADMIN_TOKEN || "dev-admin";
 
@@ -340,7 +345,7 @@ async function handleApi(request, response) {
     return;
   }
 
-  if (request.method === "POST" && request.url === "/api/admin/restock") {
+  if (request.method === "POST" && pathname === "/api/admin/restock") {
     const token = request.headers["x-admin-token"];
     const expectedToken = process.env.ADMIN_TOKEN || "dev-admin";
 

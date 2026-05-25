@@ -126,7 +126,7 @@ function updateCart() {
 
 async function loadInventory() {
   try {
-    const response = await fetch("/api/products");
+    const response = await fetch(`/api/products?t=${Date.now()}`, { cache: "no-store" });
     inventory = await response.json();
     updateProductStockDisplay();
     updateCart();
@@ -235,6 +235,8 @@ checkoutForm.addEventListener("submit", async (event) => {
     return;
   }
 
+  await loadInventory();
+
   const formData = new FormData(checkoutForm);
   const button = checkoutForm.querySelector(".checkout-button");
   button.disabled = true;
@@ -339,3 +341,4 @@ newsletter.addEventListener("submit", async (event) => {
 
 updateCart();
 loadInventory();
+window.setInterval(loadInventory, 10000);
