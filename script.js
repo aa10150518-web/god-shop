@@ -14,6 +14,7 @@ const checkoutMessage = document.querySelector(".checkout-message");
 const newsletter = document.querySelector(".newsletter");
 
 let cart = [];
+let inventory = {};
 
 const productNames = {
   "paper-guanyin": "觀音大士紙卡",
@@ -41,6 +42,55 @@ function cartSubtotal() {
   return cart.reduce((sum, item) => sum + item.price * item.quantity, 0);
 }
 
+function itemStock(productId) {
+  return Number(inventory[productId]?.stock ?? Infinity);
+}
+
+function updateProductStockDisplay() {
+  products.forEach((card) => {
+    const productId = card.dataset.productId;
+    const stock = itemStock(productId);
+    const info = card.querySelector(".product-info");
+    const buyRow = card.querySelector(".buy-row");
+    let stockLine = card.querySelector(".stock-line");
+
+    if (!Number.isFinite(stock)) {
+      return;
+    }
+
+    if (!stockLine) {
+      stockLine = document.createElement("span");
+      stockLine.className = "stock-line";
+      info?.insertBefore(stockLine, buyRow);
+    }
+
+    stockLine.textContent = stock > 0 ? `庫存 ${stock} 件` : "目前缺貨";
+    stockLine.classList.toggle("is-empty", stock <= 0);
+    card.classList.toggle("is-sold-out", stock <= 0);
+
+    const addButton = card.querySelector(".add-cart");
+    const notifyButton = card.querySelector(".notify-button");
+
+    if (stock <= 0 && addButton) {
+      const replacement = document.createElement("button");
+      replacement.type = "button";
+      replacement.className = "notify-button";
+      replacement.textContent = "到貨通知";
+      addButton.replaceWith(replacement);
+      bindNotifyButton(replacement);
+    }
+
+    if (stock > 0 && notifyButton) {
+      const replacement = document.createElement("button");
+      replacement.type = "button";
+      replacement.className = "add-cart";
+      replacement.textContent = "加入";
+      notifyButton.replaceWith(replacement);
+      bindAddButton(replacement);
+    }
+  });
+}
+
 function updateCart() {
   cartCount.textContent = cartQuantity();
   cartTotal.textContent = money(cartSubtotal());
@@ -66,6 +116,17 @@ function updateCart() {
     .join("");
 }
 
+async function loadInventory() {
+  try {
+    const response = await fetch("/api/products");
+    inventory = await response.json();
+    updateProductStockDisplay();
+    updateCart();
+  } catch (error) {
+    inventory = {};
+  }
+}
+
 function openCart() {
   cartDrawer.classList.add("is-open");
   cartDrawer.setAttribute("aria-hidden", "false");
@@ -88,13 +149,26 @@ filters.forEach((button) => {
   });
 });
 
-addButtons.forEach((button) => {
+function bindAddButton(button) {
   button.addEventListener("click", () => {
     const card = button.closest(".product-card");
     const product = getProductFromCard(card);
     const existing = cart.find((item) => item.id === product.id);
+    const stock = itemStock(product.id);
+
+    if (stock <= 0) {
+      return;
+    }
 
     if (existing) {
+      if (existing.quantity >= stock) {
+        button.textContent = "庫存不足";
+        window.setTimeout(() => {
+          button.textContent = "加入";
+        }, 1100);
+        return;
+      }
+
       existing.quantity += 1;
     } else {
       cart.push({ ...product, quantity: 1 });
@@ -108,6 +182,10 @@ addButtons.forEach((button) => {
       button.textContent = "加入";
     }, 1100);
   });
+}
+
+addButtons.forEach((button) => {
+  bindAddButton(button);
 });
 
 cartButton.addEventListener("click", openCart);
@@ -132,6 +210,10 @@ cartItems.addEventListener("click", (event) => {
   }
 
   if (button.dataset.cartAction === "increase") {
+    if (item.quantity >= itemStock(item.id)) {
+      return;
+    }
+
     item.quantity += 1;
   }
 
@@ -188,7 +270,7 @@ checkoutForm.addEventListener("submit", async (event) => {
   }
 });
 
-notifyButtons.forEach((button) => {
+function bindNotifyButton(button) {
   button.addEventListener("click", () => {
     const product = button.closest(".product-card");
     const select = document.querySelector("#restock-product");
@@ -201,6 +283,10 @@ notifyButtons.forEach((button) => {
     email?.focus();
     newsletter.scrollIntoView({ behavior: "smooth", block: "center" });
   });
+}
+
+notifyButtons.forEach((button) => {
+  bindNotifyButton(button);
 });
 
 newsletter.addEventListener("submit", async (event) => {
@@ -248,3 +334,4 @@ newsletter.addEventListener("submit", async (event) => {
 });
 
 updateCart();
+loadInventory();

@@ -466,6 +466,16 @@ h3 {
   line-height: 1.55;
 }
 
+.product-info .stock-line {
+  margin-top: 0.5rem;
+  color: var(--sage);
+  font-weight: 900;
+}
+
+.product-info .stock-line.is-empty {
+  color: #7650c4;
+}
+
 .tile-visual {
   width: 4.5rem;
   aspect-ratio: 1;
