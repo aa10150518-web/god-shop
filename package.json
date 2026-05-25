@@ -1,0 +1,13 @@
+{
+  "name": "god-shop",
+  "version": "1.0.0",
+  "description": "神明周邊小物網站，含商品展示、購物車與缺貨到貨通知功能。",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "license": "UNLICENSED"
+}
