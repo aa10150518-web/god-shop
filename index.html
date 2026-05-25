@@ -274,6 +274,47 @@
       </section>
     </main>
 
+    <section class="cart-drawer" aria-hidden="true" aria-labelledby="cart-title">
+      <div class="cart-panel" role="dialog" aria-modal="true">
+        <div class="cart-panel-header">
+          <div>
+            <p class="eyebrow">Checkout</p>
+            <h2 id="cart-title">購物車</h2>
+          </div>
+          <button class="cart-close" type="button" aria-label="關閉購物車">×</button>
+        </div>
+
+        <div class="cart-items"></div>
+        <p class="cart-empty">購物車目前是空的。</p>
+
+        <form class="checkout-form">
+          <h3>訂購資料</h3>
+          <label>
+            姓名
+            <input name="name" type="text" required />
+          </label>
+          <label>
+            電話
+            <input name="phone" type="tel" required />
+          </label>
+          <label>
+            Email
+            <input name="email" type="email" required />
+          </label>
+          <label>
+            備註
+            <textarea name="note" rows="3" placeholder="取貨方式、想補充的資訊"></textarea>
+          </label>
+          <div class="cart-total-row">
+            <span>小計</span>
+            <strong class="cart-total">NT$ 0</strong>
+          </div>
+          <button class="checkout-button" type="submit">送出訂單</button>
+          <p class="checkout-message" role="status"></p>
+        </form>
+      </div>
+    </section>
+
     <footer class="site-footer">
       <div>
         <strong>神明周邊小物</strong>

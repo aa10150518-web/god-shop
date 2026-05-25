@@ -8,17 +8,18 @@ const dataDir = path.join(root, "data");
 const waitlistPath = path.join(dataDir, "waitlist.json");
 const outboxPath = path.join(dataDir, "outbox.json");
 const inventoryPath = path.join(dataDir, "inventory.json");
+const ordersPath = path.join(dataDir, "orders.json");
 
 const products = {
-  "paper-golden-dragon": { name: "金龍太子紙卡", stock: 8 },
-  "paper-guanyin": { name: "觀音大士紙卡", stock: 0 },
-  "paper-fude": { name: "福德正神紙卡", stock: 6 },
-  "paper-qitian": { name: "齊天大聖紙卡", stock: 5 },
-  "paper-black-tiger": { name: "黑虎將軍紙卡", stock: 3 },
-  "paper-golden-tiger": { name: "金虎將軍紙卡", stock: 0 },
-  "sticker-wildflower": { name: "野花標籤貼紙", stock: 9 },
-  "gift-tags": { name: "手作禮物吊牌", stock: 4 },
-  "summer-collage-kit": { name: "初夏拼貼材料包", stock: 2 },
+  "paper-golden-dragon": { name: "金龍太子紙卡", price: 35, stock: 8 },
+  "paper-guanyin": { name: "觀音大士紙卡", price: 40, stock: 0 },
+  "paper-fude": { name: "福德正神紙卡", price: 53, stock: 6 },
+  "paper-qitian": { name: "齊天大聖紙卡", price: 53, stock: 5 },
+  "paper-black-tiger": { name: "黑虎將軍紙卡", price: 68, stock: 3 },
+  "paper-golden-tiger": { name: "金虎將軍紙卡", price: 68, stock: 0 },
+  "sticker-wildflower": { name: "野花標籤貼紙", price: 95, stock: 9 },
+  "gift-tags": { name: "手作禮物吊牌", price: 150, stock: 4 },
+  "summer-collage-kit": { name: "初夏拼貼材料包", price: 360, stock: 2 },
 };
 
 const mimeTypes = {
@@ -44,6 +45,18 @@ function ensureDataFiles() {
 
   if (!fs.existsSync(inventoryPath)) {
     fs.writeFileSync(inventoryPath, JSON.stringify(products, null, 2));
+  } else {
+    const inventory = readJson(inventoryPath);
+
+    for (const [productId, product] of Object.entries(products)) {
+      inventory[productId] = { ...product, ...inventory[productId], price: product.price };
+    }
+
+    writeJson(inventoryPath, inventory);
+  }
+
+  if (!fs.existsSync(ordersPath)) {
+    fs.writeFileSync(ordersPath, "[]");
   }
 }
 
@@ -93,20 +106,9 @@ function appendOutbox(email) {
   writeJson(outboxPath, outbox);
 }
 
-async function sendRestockEmail(entry, product) {
-  const subject = `${product.name} 已到貨`;
-  const html = `
-    <p>您好，您登記的「${product.name}」已經補貨。</p>
-    <p>現在可以回到神明周邊小物網站下單。</p>
-  `;
-
+async function sendTransactionalEmail(email) {
   if (!process.env.RESEND_API_KEY || !process.env.FROM_EMAIL) {
-    appendOutbox({
-      to: entry.email,
-      subject,
-      html,
-      productId: entry.productId,
-    });
+    appendOutbox(email);
     return { delivered: false, mode: "outbox" };
   }
 
@@ -118,24 +120,36 @@ async function sendRestockEmail(entry, product) {
     },
     body: JSON.stringify({
       from: process.env.FROM_EMAIL,
-      to: entry.email,
-      subject,
-      html,
+      to: email.to,
+      subject: email.subject,
+      html: email.html,
     }),
   });
 
   if (!response.ok) {
     appendOutbox({
-      to: entry.email,
-      subject,
-      html,
-      productId: entry.productId,
+      ...email,
       error: await response.text(),
     });
     return { delivered: false, mode: "outbox" };
   }
 
   return { delivered: true, mode: "resend" };
+}
+
+async function sendRestockEmail(entry, product) {
+  const subject = `${product.name} 已到貨`;
+  const html = `
+    <p>您好，您登記的「${product.name}」已經補貨。</p>
+    <p>現在可以回到神明周邊小物網站下單。</p>
+  `;
+
+  return sendTransactionalEmail({
+    to: entry.email,
+    subject,
+    html,
+    productId: entry.productId,
+  });
 }
 
 async function notifyWaitlist(productId) {
@@ -182,6 +196,108 @@ async function handleApi(request, response) {
     });
     writeJson(waitlistPath, waitlist);
     sendJson(response, 201, { ok: true });
+    return;
+  }
+
+  if (request.method === "POST" && request.url === "/api/orders") {
+    const body = await readBody(request);
+    const customer = body.customer || {};
+    const requestedItems = Array.isArray(body.items) ? body.items : [];
+    const inventory = readJson(inventoryPath);
+
+    if (!customer.name || !customer.phone || !customer.email || !customer.email.includes("@") || requestedItems.length === 0) {
+      sendJson(response, 400, { error: "invalid order" });
+      return;
+    }
+
+    const normalizedItems = requestedItems.map((item) => ({
+      productId: item.productId,
+      quantity: Number(item.quantity),
+    }));
+
+    const invalidItem = normalizedItems.find((item) => !inventory[item.productId] || !Number.isInteger(item.quantity) || item.quantity < 1);
+
+    if (invalidItem) {
+      sendJson(response, 400, { error: "invalid item" });
+      return;
+    }
+
+    const insufficientItem = normalizedItems.find((item) => inventory[item.productId].stock < item.quantity);
+
+    if (insufficientItem) {
+      sendJson(response, 409, {
+        error: "insufficient stock",
+        productId: insufficientItem.productId,
+        stock: inventory[insufficientItem.productId].stock,
+      });
+      return;
+    }
+
+    const orderItems = normalizedItems.map((item) => {
+      const product = inventory[item.productId];
+      return {
+        productId: item.productId,
+        name: product.name,
+        price: product.price,
+        quantity: item.quantity,
+        subtotal: product.price * item.quantity,
+      };
+    });
+    const total = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
+
+    for (const item of normalizedItems) {
+      inventory[item.productId].stock -= item.quantity;
+    }
+
+    const orders = readJson(ordersPath);
+    const order = {
+      id: `ORD-${Date.now()}`,
+      status: "new",
+      customer: {
+        name: String(customer.name).trim(),
+        phone: String(customer.phone).trim(),
+        email: String(customer.email).trim(),
+        note: String(customer.note || "").trim(),
+      },
+      items: orderItems,
+      total,
+      createdAt: new Date().toISOString(),
+    };
+
+    orders.push(order);
+    writeJson(inventoryPath, inventory);
+    writeJson(ordersPath, orders);
+
+    const lines = order.items
+      .map((item) => `<li>${item.name} × ${item.quantity}，NT$ ${item.subtotal}</li>`)
+      .join("");
+    const emailResult = await sendTransactionalEmail({
+      to: order.customer.email,
+      subject: `神明周邊小物訂單 ${order.id}`,
+      html: `
+        <p>${order.customer.name} 您好，您的訂單已成立。</p>
+        <p>訂單編號：${order.id}</p>
+        <ul>${lines}</ul>
+        <p>小計：NT$ ${order.total}</p>
+        <p>我們會再與您確認付款與出貨資訊。</p>
+      `,
+      orderId: order.id,
+    });
+
+    sendJson(response, 201, { ok: true, order, emailMode: emailResult.mode });
+    return;
+  }
+
+  if (request.method === "GET" && request.url === "/api/admin/orders") {
+    const token = request.headers["x-admin-token"];
+    const expectedToken = process.env.ADMIN_TOKEN || "dev-admin";
+
+    if (token !== expectedToken) {
+      sendJson(response, 401, { error: "unauthorized" });
+      return;
+    }
+
+    sendJson(response, 200, readJson(ordersPath));
     return;
   }
 
