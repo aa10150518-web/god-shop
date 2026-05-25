@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>神明周邊小物 | 紙藝材料選物店</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700;900&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="site-header">
+      <a class="brand" href="#top" aria-label="神明周邊小物首頁">
+        <span class="brand-mark" aria-hidden="true"></span>
+        <span>神明周邊小物</span>
+      </a>
+      <nav class="main-nav" aria-label="主要導覽">
+        <a href="#categories">分類</a>
+        <a href="#products">新品</a>
+        <a href="#kits">材料包</a>
+        <a href="#journal">靈感</a>
+      </nav>
+      <button class="cart-button" type="button" aria-label="查看購物車">
+        <span class="cart-icon" aria-hidden="true"></span>
+        <span class="cart-label">購物車</span>
+        <span class="cart-count">0</span>
+      </button>
+    </header>
+
+    <main id="top">
+      <section class="hero" aria-labelledby="hero-title">
+        <div class="hero-copy">
+          <p class="eyebrow">Paper craft supplies</p>
+          <h1 id="hero-title">把一張紙，變成值得收藏的小作品</h1>
+          <p>
+            精選節慶紙卡、貼紙、手作成品與主題材料包，適合拜拜供品、禮物包裝、收藏展示與週末慢慢做的紙藝時光。
+          </p>
+          <div class="hero-actions">
+            <a class="primary-link" href="#products">逛新品</a>
+            <a class="secondary-link" href="#kits">挑材料包</a>
+          </div>
+        </div>
+        <div class="paper-still-life product-collage" aria-label="節慶紙卡商品展示圖">
+          <img class="collage-card collage-main" src="assets/paper-golden-dragon.jpg" alt="金龍太子紙卡" />
+          <img class="collage-card collage-left" src="assets/paper-guanyin.jpg" alt="觀音大士紙卡" />
+          <img class="collage-card collage-right" src="assets/paper-fude.jpg" alt="福德正神紙卡" />
+          <span class="collage-badge">15cm</span>
+        </div>
+      </section>
+
+      <section class="category-band" id="categories" aria-labelledby="categories-title">
+        <div class="section-heading">
+          <p class="eyebrow">Shop by craft mood</p>
+          <h2 id="categories-title">依創作需要挑選</h2>
+        </div>
+        <div class="category-grid">
+          <a class="category-tile" href="#paper-cards">
+            <span class="tile-visual paper-cards" aria-hidden="true"></span>
+            <span>
+              <strong>紙卡</strong>
+              <small>神明、節慶、生肖、祝福圖樣</small>
+            </span>
+          </a>
+          <a class="category-tile" href="#stickers">
+            <span class="tile-visual stickers" aria-hidden="true"></span>
+            <span>
+              <strong>貼紙</strong>
+              <small>封口、標籤、透明與霧面貼</small>
+            </span>
+          </a>
+          <a class="category-tile" href="#finished">
+            <span class="tile-visual finished" aria-hidden="true"></span>
+            <span>
+              <strong>成品</strong>
+              <small>卡片、禮物吊牌、拼貼小物</small>
+            </span>
+          </a>
+          <a class="category-tile" href="#kits">
+            <span class="tile-visual kits" aria-hidden="true"></span>
+            <span>
+              <strong>材料包</strong>
+              <small>主題搭配好，新手也好開始</small>
+            </span>
+          </a>
+        </div>
+      </section>
+
+      <section class="products-section" id="products" aria-labelledby="products-title">
+        <div class="section-heading split">
+          <div>
+            <p class="eyebrow">Fresh arrivals</p>
+            <h2 id="products-title">紙卡系列</h2>
+          </div>
+          <div class="filter-group" aria-label="商品分類篩選">
+            <button class="filter is-active" type="button" data-filter="all">全部</button>
+            <button class="filter" type="button" data-filter="paper">紙卡</button>
+            <button class="filter" type="button" data-filter="sticker">貼紙</button>
+            <button class="filter" type="button" data-filter="finished">成品</button>
+            <button class="filter" type="button" data-filter="kit">材料包</button>
+          </div>
+        </div>
+
+        <div class="product-grid">
+          <article class="product-card" data-category="paper" data-product-id="paper-golden-dragon" id="paper-cards">
+            <div class="product-photo">
+              <img src="assets/paper-golden-dragon.jpg" alt="金龍太子紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>金龍太子紙卡</h3>
+              <span>高度 15 公分 / 測試樣</span>
+              <div class="buy-row">
+                <strong>NT$ 35</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card is-sold-out" data-category="paper" data-product-id="paper-guanyin">
+            <div class="product-photo">
+              <img src="assets/paper-guanyin.jpg" alt="觀音大士紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>觀音大士紙卡</h3>
+              <span>高度 15 公分 / 目前缺貨</span>
+              <div class="buy-row">
+                <strong>NT$ 40</strong>
+                <button type="button" class="notify-button">到貨通知</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="paper" data-product-id="paper-fude">
+            <div class="product-photo">
+              <img src="assets/paper-fude.jpg" alt="福德正神紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>福德正神紙卡</h3>
+              <span>高度 15 公分 / 測試樣</span>
+              <div class="buy-row">
+                <strong>NT$ 53</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="paper" data-product-id="paper-qitian">
+            <div class="product-photo">
+              <img src="assets/paper-qitian.jpg" alt="齊天大聖紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>齊天大聖紙卡</h3>
+              <span>高度 15 公分 / 測試樣</span>
+              <div class="buy-row">
+                <strong>NT$ 53</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="paper" data-product-id="paper-black-tiger">
+            <div class="product-photo">
+              <img src="assets/paper-black-tiger.jpg" alt="黑虎將軍紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>黑虎將軍紙卡</h3>
+              <span>高度約 15 公分 / 聖誕農曆 6/6</span>
+              <div class="buy-row">
+                <strong>NT$ 68</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card is-sold-out" data-category="paper" data-product-id="paper-golden-tiger">
+            <div class="product-photo">
+              <img src="assets/paper-golden-tiger.jpg" alt="金虎將軍紙卡" />
+            </div>
+            <div class="product-info">
+              <p>紙卡</p>
+              <h3>金虎將軍紙卡</h3>
+              <span>高度約 15 公分 / 目前缺貨</span>
+              <div class="buy-row">
+                <strong>NT$ 68</strong>
+                <button type="button" class="notify-button">到貨通知</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="sticker" data-product-id="sticker-wildflower" id="stickers">
+            <div class="product-art art-stickers" aria-hidden="true"></div>
+            <div class="product-info">
+              <p>貼紙</p>
+              <h3>野花標籤貼紙</h3>
+              <span>3 張入 / 可書寫</span>
+              <div class="buy-row">
+                <strong>NT$ 95</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="finished" data-product-id="gift-tags" id="finished">
+            <div class="product-art art-gift-tags" aria-hidden="true"></div>
+            <div class="product-info">
+              <p>成品</p>
+              <h3>手作禮物吊牌</h3>
+              <span>6 入 / 附棉繩</span>
+              <div class="buy-row">
+                <strong>NT$ 150</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+          <article class="product-card" data-category="kit" data-product-id="summer-collage-kit">
+            <div class="product-art art-kit" aria-hidden="true"></div>
+            <div class="product-info">
+              <p>材料包</p>
+              <h3>初夏拼貼材料包</h3>
+              <span>紙材、貼紙、範例卡</span>
+              <div class="buy-row">
+                <strong>NT$ 360</strong>
+                <button type="button" class="add-cart">加入</button>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <section class="kit-feature" id="kits" aria-labelledby="kits-title">
+        <div class="kit-visual" aria-hidden="true">
+          <span class="kit-box"></span>
+          <span class="kit-note"></span>
+          <span class="kit-sticker"></span>
+        </div>
+        <div>
+          <p class="eyebrow">Starter friendly</p>
+          <h2 id="kits-title">主題材料包，幫你省下搭配時間</h2>
+          <p>
+            每包都含有協調色系紙卡、點綴貼紙、裁切小紙片與一張範例靈感卡。適合第一次做紙藝的人，也適合想快速完成一份手作禮物的人。
+          </p>
+          <ul class="check-list">
+            <li>依季節與用途配色</li>
+            <li>附簡短步驟與排版示範</li>
+            <li>可加購工具與空白卡片</li>
+          </ul>
+          <a class="primary-link compact" href="#products">查看材料包</a>
+        </div>
+      </section>
+
+      <section class="journal" id="journal" aria-labelledby="journal-title">
+        <div class="section-heading">
+          <p class="eyebrow">Studio notes</p>
+          <h2 id="journal-title">紙藝靈感</h2>
+        </div>
+        <div class="journal-grid">
+          <article>
+            <span>01</span>
+            <h3>三種紙卡厚度怎麼選</h3>
+            <p>卡片主體、拼貼底紙與吊牌的手感不同，選對磅數會讓作品更俐落。</p>
+          </article>
+          <article>
+            <span>02</span>
+            <h3>貼紙留白的層次感</h3>
+            <p>不必貼滿，讓紙面呼吸一點，作品反而更有節奏。</p>
+          </article>
+          <article>
+            <span>03</span>
+            <h3>材料包可以延伸做什麼</h3>
+            <p>剩下的小紙片可做封口貼、書籤、禮物吊牌或手帳角標。</p>
+          </article>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div>
+        <strong>神明周邊小物</strong>
+        <p>紙藝材料、手作成品與慢慢完成的創作日常。</p>
+      </div>
+      <form class="newsletter" aria-label="缺貨商品到貨通知">
+        <label for="email">缺貨商品到貨通知</label>
+        <div>
+          <select id="restock-product" name="productId" aria-label="選擇缺貨商品">
+            <option value="paper-guanyin">觀音大士紙卡</option>
+            <option value="paper-golden-tiger">金虎將軍紙卡</option>
+          </select>
+          <input id="email" type="email" placeholder="your@email.com" />
+          <button type="submit">通知我</button>
+        </div>
+      </form>
+    </footer>
+
+    <script src="script.js"></script>
+  </body>
+</html>

@@ -1,0 +1,38 @@
+{
+  "paper-golden-dragon": {
+    "name": "金龍太子紙卡",
+    "stock": 8
+  },
+  "paper-guanyin": {
+    "name": "觀音大士紙卡",
+    "stock": 0
+  },
+  "paper-fude": {
+    "name": "福德正神紙卡",
+    "stock": 6
+  },
+  "paper-qitian": {
+    "name": "齊天大聖紙卡",
+    "stock": 5
+  },
+  "paper-black-tiger": {
+    "name": "黑虎將軍紙卡",
+    "stock": 3
+  },
+  "paper-golden-tiger": {
+    "name": "金虎將軍紙卡",
+    "stock": 0
+  },
+  "sticker-wildflower": {
+    "name": "野花標籤貼紙",
+    "stock": 9
+  },
+  "gift-tags": {
+    "name": "手作禮物吊牌",
+    "stock": 4
+  },
+  "summer-collage-kit": {
+    "name": "初夏拼貼材料包",
+    "stock": 2
+  }
+}
