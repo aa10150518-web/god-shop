@@ -9,6 +9,7 @@ const waitlistPath = path.join(dataDir, "waitlist.json");
 const outboxPath = path.join(dataDir, "outbox.json");
 const inventoryPath = path.join(dataDir, "inventory.json");
 const ordersPath = path.join(dataDir, "orders.json");
+const sellerEmail = process.env.SELLER_EMAIL || process.env.FROM_EMAIL;
 
 const products = {
   "paper-golden-dragon": { name: "金龍太子紙卡", price: 35, stock: 8 },
@@ -283,8 +284,28 @@ async function handleApi(request, response) {
       `,
       orderId: order.id,
     });
+    let sellerEmailResult = { mode: "not-configured" };
 
-    sendJson(response, 201, { ok: true, order, emailMode: emailResult.mode });
+    if (sellerEmail) {
+      sellerEmailResult = await sendTransactionalEmail({
+        to: sellerEmail,
+        subject: `新訂單通知 ${order.id}`,
+        html: `
+          <p>收到一筆新訂單。</p>
+          <p>訂單編號：${order.id}</p>
+          <p>姓名：${order.customer.name}</p>
+          <p>電話：${order.customer.phone}</p>
+          <p>Email：${order.customer.email}</p>
+          <p>備註：${order.customer.note || "無"}</p>
+          <ul>${lines}</ul>
+          <p>小計：NT$ ${order.total}</p>
+        `,
+        orderId: order.id,
+        recipientType: "seller",
+      });
+    }
+
+    sendJson(response, 201, { ok: true, order, emailMode: emailResult.mode, sellerEmailMode: sellerEmailResult.mode });
     return;
   }
 

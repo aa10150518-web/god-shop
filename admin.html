@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>訂單後台 | 神明周邊小物</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body class="admin-page">
+    <main class="admin-shell">
+      <section class="admin-header">
+        <div>
+          <p class="eyebrow">Admin</p>
+          <h1>訂單後台</h1>
+          <p>輸入管理密碼後，可以查看客人的訂單與聯絡資料。</p>
+        </div>
+        <a class="secondary-link" href="/">回商店</a>
+      </section>
+
+      <form class="admin-login">
+        <label for="admin-token">管理密碼</label>
+        <div>
+          <input id="admin-token" type="password" placeholder="ADMIN_TOKEN" required />
+          <button type="submit">查看訂單</button>
+        </div>
+      </form>
+
+      <section class="admin-orders" aria-live="polite"></section>
+    </main>
+
+    <script src="admin.js"></script>
+  </body>
+</html>
