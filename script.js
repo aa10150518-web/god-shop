@@ -99,19 +99,26 @@ function updateCart() {
 
   cartItems.innerHTML = cart
     .map(
-      (item) => `
-        <article class="cart-line">
-          <div>
-            <strong>${item.name}</strong>
-            <span>${money(item.price)} × ${item.quantity}</span>
-          </div>
+      (item) => {
+        const stock = itemStock(item.id);
+        const shortage = Number.isFinite(stock) ? Math.max(0, item.quantity - stock) : 0;
+        const stockText = shortage > 0 ? `庫存 ${stock} 件，缺 ${shortage} 件會登記到貨通知` : `庫存 ${stock} 件`;
+
+        return `
+          <article class="cart-line ${shortage > 0 ? "has-shortage" : ""}">
+            <div>
+              <strong>${item.name}</strong>
+              <span>${money(item.price)} × ${item.quantity}</span>
+              <small>${stockText}</small>
+            </div>
           <div class="cart-line-actions">
             <button type="button" data-cart-action="decrease" data-product-id="${item.id}" aria-label="減少 ${item.name}">−</button>
             <span>${item.quantity}</span>
             <button type="button" data-cart-action="increase" data-product-id="${item.id}" aria-label="增加 ${item.name}">+</button>
           </div>
         </article>
-      `,
+      `;
+      },
     )
     .join("");
 }
@@ -161,14 +168,6 @@ function bindAddButton(button) {
     }
 
     if (existing) {
-      if (existing.quantity >= stock) {
-        button.textContent = "庫存不足";
-        window.setTimeout(() => {
-          button.textContent = "加入";
-        }, 1100);
-        return;
-      }
-
       existing.quantity += 1;
     } else {
       cart.push({ ...product, quantity: 1 });
@@ -210,10 +209,6 @@ cartItems.addEventListener("click", (event) => {
   }
 
   if (button.dataset.cartAction === "increase") {
-    if (item.quantity >= itemStock(item.id)) {
-      return;
-    }
-
     item.quantity += 1;
   }
 
@@ -261,9 +256,10 @@ checkoutForm.addEventListener("submit", async (event) => {
     checkoutMessage.textContent = `訂單已送出，訂單編號 ${result.order.id}`;
     cart = [];
     checkoutForm.reset();
+    await loadInventory();
     updateCart();
   } catch (error) {
-    checkoutMessage.textContent = error.message === "insufficient stock" ? "庫存不足，請調整數量。" : "訂單送出失敗，請稍後再試。";
+    checkoutMessage.textContent = "訂單送出失敗，請稍後再試。";
   } finally {
     button.disabled = false;
     button.textContent = "送出訂單";

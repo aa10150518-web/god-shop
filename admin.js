@@ -31,8 +31,15 @@ function renderOrders(orders) {
             <div><dt>備註</dt><dd>${order.customer.note || "無"}</dd></div>
           </dl>
           <ul>
-            ${order.items.map((item) => `<li>${item.name} × ${item.quantity}，${money(item.subtotal)}</li>`).join("")}
+            ${order.items
+              .map((item) => {
+                const shortage = item.backorderQuantity ? `，缺 ${item.backorderQuantity} 件待通知` : "";
+                const available = item.availableQuantity ?? item.quantity;
+                return `<li>${item.name} × ${item.quantity}，有貨 ${available} 件，${money(item.subtotal)}${shortage}</li>`;
+              })
+              .join("")}
           </ul>
+          ${order.backorderTotal ? `<p class="admin-backorder">缺貨待通知金額：${money(order.backorderTotal)}</p>` : ""}
         </article>
       `,
     )

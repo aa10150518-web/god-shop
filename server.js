@@ -223,31 +223,28 @@ async function handleApi(request, response) {
       return;
     }
 
-    const insufficientItem = normalizedItems.find((item) => inventory[item.productId].stock < item.quantity);
-
-    if (insufficientItem) {
-      sendJson(response, 409, {
-        error: "insufficient stock",
-        productId: insufficientItem.productId,
-        stock: inventory[insufficientItem.productId].stock,
-      });
-      return;
-    }
-
     const orderItems = normalizedItems.map((item) => {
       const product = inventory[item.productId];
+      const availableQuantity = Math.min(product.stock, item.quantity);
+      const backorderQuantity = item.quantity - availableQuantity;
+
       return {
         productId: item.productId,
         name: product.name,
         price: product.price,
         quantity: item.quantity,
-        subtotal: product.price * item.quantity,
+        availableQuantity,
+        backorderQuantity,
+        subtotal: product.price * availableQuantity,
+        backorderSubtotal: product.price * backorderQuantity,
       };
     });
     const total = orderItems.reduce((sum, item) => sum + item.subtotal, 0);
+    const backorderTotal = orderItems.reduce((sum, item) => sum + item.backorderSubtotal, 0);
 
     for (const item of normalizedItems) {
-      inventory[item.productId].stock -= item.quantity;
+      const availableQuantity = Math.min(inventory[item.productId].stock, item.quantity);
+      inventory[item.productId].stock -= availableQuantity;
     }
 
     const orders = readJson(ordersPath);
@@ -262,15 +259,34 @@ async function handleApi(request, response) {
       },
       items: orderItems,
       total,
+      backorderTotal,
       createdAt: new Date().toISOString(),
     };
 
+    const waitlist = readJson(waitlistPath);
+    for (const item of orderItems.filter((orderItem) => orderItem.backorderQuantity > 0)) {
+      waitlist.push({
+        productId: item.productId,
+        productName: item.name,
+        email: order.customer.email,
+        source: "order",
+        orderId: order.id,
+        requestedQuantity: item.backorderQuantity,
+        createdAt: new Date().toISOString(),
+        notifiedAt: null,
+      });
+    }
+
     orders.push(order);
     writeJson(inventoryPath, inventory);
+    writeJson(waitlistPath, waitlist);
     writeJson(ordersPath, orders);
 
     const lines = order.items
-      .map((item) => `<li>${item.name} × ${item.quantity}，NT$ ${item.subtotal}</li>`)
+      .map((item) => {
+        const status = item.backorderQuantity > 0 ? `，缺 ${item.backorderQuantity} 件已登記到貨通知` : "";
+        return `<li>${item.name} × ${item.quantity}，有貨 ${item.availableQuantity} 件，NT$ ${item.subtotal}${status}</li>`;
+      })
       .join("");
     const emailResult = await sendTransactionalEmail({
       to: order.customer.email,
@@ -279,7 +295,8 @@ async function handleApi(request, response) {
         <p>${order.customer.name} 您好，您的訂單已成立。</p>
         <p>訂單編號：${order.id}</p>
         <ul>${lines}</ul>
-        <p>小計：NT$ ${order.total}</p>
+        <p>有貨商品小計：NT$ ${order.total}</p>
+        <p>缺貨待通知金額：NT$ ${order.backorderTotal}</p>
         <p>我們會再與您確認付款與出貨資訊。</p>
       `,
       orderId: order.id,
@@ -298,7 +315,8 @@ async function handleApi(request, response) {
           <p>Email：${order.customer.email}</p>
           <p>備註：${order.customer.note || "無"}</p>
           <ul>${lines}</ul>
-          <p>小計：NT$ ${order.total}</p>
+          <p>有貨商品小計：NT$ ${order.total}</p>
+          <p>缺貨待通知金額：NT$ ${order.backorderTotal}</p>
         `,
         orderId: order.id,
         recipientType: "seller",
